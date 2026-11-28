@@ -7,6 +7,8 @@ import com.auracode.hiposim.feature.leads.data.AgenciesService
 import com.auracode.hiposim.feature.leads.data.FakeAgenciesService
 import com.auracode.hiposim.feature.leads.data.FakeLeadsService
 import com.auracode.hiposim.feature.leads.data.LeadsService
+import com.auracode.hiposim.feature.parameters.data.FakeParametersService
+import com.auracode.hiposim.feature.parameters.data.ParametersService
 import com.auracode.hiposim.feature.report.data.FakeReportService
 import com.auracode.hiposim.feature.report.data.ReportService
 import com.auracode.hiposim.feature.scenarios.data.FakeScenariosService
@@ -85,5 +87,14 @@ object ServiceModule {
             FakeScenariosService(latencyMillis = FakeScenariosService.DEFAULT_LATENCY_MILLIS)
         } else {
             retrofit.get().create(ScenariosService::class.java)
+        }
+
+    @Provides
+    @Singleton
+    fun provideParametersService(retrofit: Lazy<Retrofit>): ParametersService =
+        if (BuildConfig.USE_FAKE_API) {
+            FakeParametersService()
+        } else {
+            retrofit.get().create(ParametersService::class.java)
         }
 }

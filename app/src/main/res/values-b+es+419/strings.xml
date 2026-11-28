@@ -20,6 +20,8 @@
   <string name="field_term_hint">De %1$d a %2$d años</string>
   <string name="bonus_checkbox_title">Aplicar el Bono del Buen Pagador</string>
   <string name="bonus_checkbox_body">Subsidio estatal para viviendas dentro de un rango de precios. Si tu vivienda no califica, la simulación se calcula sin el bono.</string>
+  <string name="bonus_hint_eligible">Con este precio, el bono vigente es de %1$s.</string>
+  <string name="bonus_hint_not_eligible">Este precio está fuera de los rangos vigentes del bono, así que no se aplicará.</string>
   <string name="simulation_rate_note">Tasa de referencia: TEA de %1$s. Cada entidad financiera define la suya.</string>
   <string name="simulation_submit">Simular</string>
   <string name="simulation_submitting">Calculando</string>
