@@ -20,6 +20,8 @@
   <string name="field_term_hint">From %1$d to %2$d years</string>
   <string name="bonus_checkbox_title">Apply the Good Payer Bonus (Bono del Buen Pagador)</string>
   <string name="bonus_checkbox_body">State subsidy for homes within a price range. If your home does not qualify, the simulation is calculated without it.</string>
+  <string name="bonus_hint_eligible">With this price, the bonus in force is %1$s.</string>
+  <string name="bonus_hint_not_eligible">This price is outside the bonus ranges in force, so it will not apply.</string>
   <string name="simulation_rate_note">Reference rate: %1$s effective annual rate (TEA). Each financial institution sets its own.</string>
   <string name="simulation_submit">Simulate</string>
   <string name="simulation_submitting">Calculating</string>

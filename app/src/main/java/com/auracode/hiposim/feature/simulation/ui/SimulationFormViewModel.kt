@@ -5,9 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.auracode.hiposim.core.analytics.UsageEvents
 import com.auracode.hiposim.core.analytics.UsageTracker
 import com.auracode.hiposim.core.util.PeruFormat
+import com.auracode.hiposim.feature.parameters.domain.FinancialParameters
+import com.auracode.hiposim.feature.parameters.domain.ParametersRepository
+import com.auracode.hiposim.feature.parameters.domain.ReferenceParametersRepository
 import com.auracode.hiposim.feature.simulation.domain.GraceType
 import com.auracode.hiposim.feature.simulation.domain.SimulateLoanUseCase
-import com.auracode.hiposim.feature.simulation.domain.SimulationConfig
 import com.auracode.hiposim.feature.simulation.domain.SimulationFailure
 import com.auracode.hiposim.feature.simulation.domain.SimulationField
 import com.auracode.hiposim.feature.simulation.domain.SimulationForm
@@ -29,6 +31,7 @@ class SimulationFormViewModel
         private val validateForm: ValidateSimulationFormUseCase,
         private val simulateLoan: SimulateLoanUseCase,
         private val usageTracker: UsageTracker = UsageTracker.None,
+        private val parameters: ParametersRepository = ReferenceParametersRepository,
     ) : ViewModel() {
         /** `simulation_started` goes once per form: on the first edit or on the first submit. */
         private var startTracked = false
@@ -44,10 +47,27 @@ class SimulationFormViewModel
                 SimulationFormUiState(
                     form = INITIAL_FORM,
                     downPaymentPercent = downPaymentPercent(INITIAL_FORM),
-                    annualRate = PeruFormat.percent(SimulationConfig.ANNUAL_EFFECTIVE_RATE),
+                    annualRate = PeruFormat.percent(parameters.current.value.annualEffectiveRate),
+                    bonusHint = bonusHint(INITIAL_FORM, parameters.current.value),
                 ),
             )
         val uiState: StateFlow<SimulationFormUiState> = _uiState.asStateFlow()
+
+        init {
+            // The rate and the bonus ranges come from the administrator (US09, US10). Until the API answers, and if
+            // it never does, the reference values are used, so the form always works.
+            viewModelScope.launch { parameters.refresh() }
+            viewModelScope.launch {
+                parameters.current.collect { values ->
+                    _uiState.update {
+                        it.copy(
+                            annualRate = PeruFormat.percent(values.annualEffectiveRate),
+                            bonusHint = bonusHint(it.form, values),
+                        )
+                    }
+                }
+            }
+        }
 
         fun onPropertyPriceChange(value: String) =
             updateForm(SimulationField.PropertyPrice) { it.copy(propertyPrice = value.digits(MAX_AMOUNT_DIGITS)) }
@@ -85,7 +105,8 @@ class SimulationFormViewModel
 
             val validation = validateForm(state.form)
             _uiState.update { it.copy(errors = validation.errors, serverErrors = emptyMap(), generalError = null) }
-            val params = validation.params ?: return
+            val params =
+                validation.params?.copy(annualEffectiveRate = parameters.current.value.annualEffectiveRate) ?: return
 
             _uiState.update { it.copy(isSubmitting = true) }
             viewModelScope.launch {
@@ -132,6 +153,7 @@ class SimulationFormViewModel
                     serverErrors = if (edited == null) state.serverErrors else state.serverErrors - edited,
                     generalError = null,
                     downPaymentPercent = downPaymentPercent(form),
+                    bonusHint = bonusHint(form, parameters.current.value),
                 )
             }
         }
@@ -147,6 +169,14 @@ class SimulationFormViewModel
 
             /** Starting values of the Landing Page simulator: S/ 280,000, 15% down payment, 20 years. */
             val INITIAL_FORM = SimulationForm(propertyPrice = "280000", downPayment = "42000", termYears = "20")
+
+            fun bonusHint(
+                form: SimulationForm,
+                values: FinancialParameters,
+            ): BonusHint? {
+                val price = form.propertyPrice.toBigDecimalOrNull()?.takeIf { it.signum() > 0 } ?: return null
+                return values.bonusFor(price)?.let { BonusHint.Eligible(PeruFormat.soles(it)) } ?: BonusHint.NotEligible
+            }
 
             fun downPaymentPercent(form: SimulationForm): String? {
                 val price = form.propertyPrice.toBigDecimalOrNull()?.takeIf { it.signum() > 0 } ?: return null
