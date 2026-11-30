@@ -153,6 +153,7 @@ private fun SimulationFormContent(
             )
 
             BonusRow(checked = state.form.applyGoodPayerBonus, onChange = onBonusChange)
+            state.bonusHint?.takeIf { state.form.applyGoodPayerBonus }?.let { BonusHintText(it) }
 
             GraceSection(
                 state = state,
@@ -286,6 +287,27 @@ private fun BonusRow(
     }
 }
 
+/** Bonus for the price typed, with the ranges set by the administrator (US10). */
+@Composable
+private fun BonusHintText(hint: BonusHint) {
+    val text =
+        when (hint) {
+            is BonusHint.Eligible -> stringResource(R.string.bonus_hint_eligible, hint.amount)
+            BonusHint.NotEligible -> stringResource(R.string.bonus_hint_not_eligible)
+        }
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color =
+            if (hint is BonusHint.Eligible) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        modifier = Modifier.padding(start = Spacing.xl).testTag(BONUS_HINT_TAG),
+    )
+}
+
 /**
  * Grace period of US03: none, partial (only interest) or total (nothing paid, interest capitalized). The months
  * field appears only when a grace type is chosen.
@@ -359,6 +381,7 @@ private fun graceTypeExplanation(type: GraceType): Int =
 /** Test tags of the grace controls, used by the UI tests. */
 const val GRACE_TYPE_TAG = "grace_type"
 const val GRACE_MONTHS_TAG = "grace_months"
+const val BONUS_HINT_TAG = "bonus_hint"
 
 /** The client message when there is one, otherwise what the API said about the field. */
 @Composable
