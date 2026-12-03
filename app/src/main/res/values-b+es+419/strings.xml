@@ -46,8 +46,8 @@
   <string name="monthly_payment_label">Cuota mensual estimada</string>
   <string name="per_month">/ mes</string>
   <string name="payment_excludes_insurance">Capital e interés, sin seguros</string>
-  <string name="tcea_label">TCEA</string>
-  <string name="tcea_description">TCEA %1$s, tasa de costo efectivo anual</string>
+  <string name="tcea_label">TEA referencial</string>
+  <string name="tcea_description">TEA referencial %1$s, tasa efectiva anual, sin seguros ni comisiones</string>
   <string name="property_price_label">Vivienda</string>
   <string name="down_payment_label">Inicial (%1$s)</string>
   <string name="net_loan_label">Préstamo neto</string>
@@ -81,7 +81,7 @@
   <string name="schedule_full_title">Cronograma de pagos</string>
   <string name="schedule_full_subtitle">%1$d cuotas mensuales (método francés). Cada una muestra cómo se reparte entre interés y capital.</string>
   <string name="schedule_row_grace">%1$s, periodo de gracia</string>
-  <string name="send_quote">Enviar cotización a inmobiliarias</string>
+  <string name="send_quote">Compartir mi simulación con una inmobiliaria</string>
   <string name="send_quote_hint">(Desbloquea proyectos en tu rango)</string>
   <string name="download_pdf">Descargar resumen PDF</string>
   <string name="pdf_generating">Preparando PDF…</string>
@@ -97,7 +97,7 @@
   <!-- Navigation -->
   <string name="nav_simulate">Simular</string>
   <string name="nav_realtors">Inmobiliarias</string>
-  <string name="nav_history">Historial</string>
+  <string name="nav_history">Escenarios</string>
   <string name="nav_profile">Perfil</string>
   <string name="nav_locked_description">%1$s, bloqueado. Requiere una cuenta</string>
 
@@ -129,7 +129,7 @@
 
   <!-- Contextual registration -->
   <string name="register_back_to_results">Volver a resultados</string>
-  <string name="register_quote_ready">Tu cotización está lista</string>
+  <string name="register_quote_ready">Tu simulación está lista</string>
   <string name="register_quote_payment">Cuota %1$s</string>
   <string name="register_quote_property">Vivienda objetivo:</string>
   <string name="register_headline">Conecta con inmobiliarias en tu rango presupuestal</string>
