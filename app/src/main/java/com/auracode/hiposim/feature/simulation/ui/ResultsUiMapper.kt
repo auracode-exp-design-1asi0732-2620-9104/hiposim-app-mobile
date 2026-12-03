@@ -17,13 +17,14 @@ fun LoanSimulation.toResultsSummaryUi(): ResultsSummaryUi =
     ResultsSummaryUi(
         propertyPrice = PeruFormat.soles(propertyPrice),
         downPayment = PeruFormat.soles(downPayment),
-        downPaymentPercent = PeruFormat.percent(downPaymentRate, fractionDigits = 0),
+        downPaymentPercent =
+            PeruFormat.percent(downPaymentRate, fractionDigits = PeruFormat.DOWN_PAYMENT_PERCENT_DIGITS),
         bonusStatus = bonusStatus,
         goodPayerBonus = PeruFormat.soles(goodPayerBonus),
         netLoan = PeruFormat.soles(netLoan),
         termYears = termYears,
         termMonths = termMonths,
-        monthlyPayment = PeruFormat.soles(monthlyPayment),
+        monthlyPayment = PeruFormat.soles(monthlyPayment, fractionDigits = CENTS),
         monthlyInsurance = PeruFormat.soles(monthlyInsurance, fractionDigits = CENTS),
         totalPaid = PeruFormat.soles(totalPaid),
         totalInterest = PeruFormat.soles(totalInterest),

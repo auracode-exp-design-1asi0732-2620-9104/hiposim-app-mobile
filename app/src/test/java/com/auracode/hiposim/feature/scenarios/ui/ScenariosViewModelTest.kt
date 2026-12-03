@@ -61,7 +61,7 @@ class ScenariosViewModelTest {
         assertNull(state.failure)
         assertEquals(listOf("Segundo", "Primero"), state.scenarios.map { it.name })
         val card = state.scenarios.first()
-        assertEquals("S/ 1,918", card.monthlyPayment)
+        assertEquals("S/ 1,918.11", card.monthlyPayment)
         assertEquals("8.85%", card.tcea)
         assertEquals(20, card.termYears)
         assertEquals("S/ 18,200", card.goodPayerBonus)

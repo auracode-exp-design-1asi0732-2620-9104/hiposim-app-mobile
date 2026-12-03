@@ -36,7 +36,7 @@ class RegisterViewModel
                     val quote =
                         simulation?.let {
                             QuoteSummaryUi(
-                                monthlyPayment = PeruFormat.soles(it.monthlyPayment),
+                                monthlyPayment = PeruFormat.soles(it.monthlyPayment, fractionDigits = 2),
                                 tcea = PeruFormat.percent(it.tcea),
                                 propertyPrice = PeruFormat.soles(it.propertyPrice),
                             )

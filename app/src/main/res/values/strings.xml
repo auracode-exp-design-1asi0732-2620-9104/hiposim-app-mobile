@@ -96,7 +96,7 @@
 
   <!-- Navigation -->
   <string name="nav_simulate">Simulate</string>
-  <string name="nav_realtors">Real estate</string>
+  <string name="nav_realtors">Agencies</string>
   <string name="nav_history">Scenarios</string>
   <string name="nav_profile">Profile</string>
   <string name="nav_locked_description">%1$s, locked. Requires an account</string>
