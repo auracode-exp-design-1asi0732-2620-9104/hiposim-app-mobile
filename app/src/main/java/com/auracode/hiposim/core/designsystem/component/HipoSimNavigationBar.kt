@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.auracode.hiposim.R
 import com.auracode.hiposim.core.designsystem.theme.HipoSimTheme
@@ -57,7 +58,8 @@ fun HipoSimNavigationBar(
                         Icon(item.icon, contentDescription = null)
                     }
                 },
-                label = { Text(item.label) },
+                // One line, never split mid-word: with a large system font the label ends in an ellipsis (audit H-15).
+                label = { Text(item.label, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
