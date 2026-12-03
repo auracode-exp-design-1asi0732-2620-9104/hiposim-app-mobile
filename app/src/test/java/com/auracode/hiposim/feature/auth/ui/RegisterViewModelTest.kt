@@ -71,7 +71,7 @@ class RegisterViewModelTest {
     fun init_showsQuoteSummary() {
         val quote = requireNotNull(state.quote)
 
-        assertEquals("S/ 1,864", quote.monthlyPayment)
+        assertEquals("S/ 1,863.99", quote.monthlyPayment)
         assertEquals("8.50%", quote.tcea)
         assertEquals("S/ 280,000", quote.propertyPrice)
     }

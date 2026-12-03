@@ -10,6 +10,9 @@ import java.util.Locale
 object PeruFormat {
     private const val PERCENT_FACTOR = 100
 
+    /** Decimals of the down payment percentage. The form and the results share it so they never disagree. */
+    const val DOWN_PAYMENT_PERCENT_DIGITS = 1
+
     // Separators are fixed on purpose so the output does not depend on the JDK/ICU locale data.
     private val symbols =
         DecimalFormatSymbols(Locale.forLanguageTag("es-PE")).apply {
