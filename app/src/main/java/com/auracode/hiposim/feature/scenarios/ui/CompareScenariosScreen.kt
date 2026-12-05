@@ -146,9 +146,10 @@ private fun ComparisonTable(
             val fontScale = maxOf(1f, LocalDensity.current.fontScale)
             val minWidth =
                 MIN_SCENARIO_WIDTH * (count + LABEL_WEIGHT) * fontScale + Spacing.md * 2 + Spacing.xs * count
-            val tableWidth = maxOf(maxWidth, minWidth)
+            val availableWidth = maxWidth
+            val tableWidth = maxOf(availableWidth, minWidth)
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                if (tableWidth > maxWidth) {
+                if (tableWidth > availableWidth) {
                     Text(
                         text = stringResource(R.string.compare_scroll_hint),
                         style = MaterialTheme.typography.bodySmall,
