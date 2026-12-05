@@ -1,13 +1,16 @@
 package com.auracode.hiposim.feature.scenarios.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -24,6 +27,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -31,6 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.auracode.hiposim.R
@@ -48,6 +53,9 @@ const val COMPARISON_TABLE_TAG = "comparison_table"
 
 /** Weight of the label column against each scenario column, which weighs 1. */
 private const val LABEL_WEIGHT = 0.9f
+
+/** Minimum scenario column width at normal font scale; leaves space for full monetary differences. */
+private val MIN_SCENARIO_WIDTH = 144.dp
 
 /** Two or three saved scenarios side by side, with the lowest figure of each row highlighted (US07). */
 @Composable
@@ -134,34 +142,56 @@ private fun ComparisonTable(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        HipoSimCard(modifier = Modifier.fillMaxWidth().testTag(COMPARISON_TABLE_TAG)) {
-            ComparisonRow(label = null, count = count) { index ->
-                Text(
-                    text = comparison.scenarios[index].name,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            comparison.metrics.forEach { row ->
-                ComparisonRow(label = stringResource(row.metric.labelRes()), count = count) { index ->
-                    MetricCell(row.cells[index])
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val fontScale = maxOf(1f, LocalDensity.current.fontScale)
+            val minWidth =
+                MIN_SCENARIO_WIDTH * (count + LABEL_WEIGHT) * fontScale + Spacing.md * 2 + Spacing.xs * count
+            val availableWidth = maxWidth
+            val tableWidth = maxOf(availableWidth, minWidth)
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                if (tableWidth > availableWidth) {
+                    Text(
+                        text = stringResource(R.string.compare_scroll_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
-            }
-            HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.xs))
-            DetailRow(R.string.property_price_label, comparison.scenarios) { it.propertyPrice }
-            DetailRow(R.string.scenario_down_payment_label, comparison.scenarios) { it.downPayment }
-            ComparisonRow(label = stringResource(R.string.term_label), count = count) { index ->
-                val years = comparison.scenarios[index].termYears
-                DetailValue(years?.let { pluralStringResource(R.plurals.scenario_term_years, it, it) })
-            }
-            ComparisonRow(label = stringResource(R.string.grace_title), count = count) { index ->
-                // "None" is a real answer, not a missing figure: say it instead of showing a dash.
-                DetailValue(graceText(comparison.scenarios[index]) ?: stringResource(R.string.compare_no_grace))
-            }
-            ComparisonRow(label = stringResource(R.string.scenario_bonus_label), count = count) { index ->
-                DetailValue(comparison.scenarios[index].goodPayerBonus ?: stringResource(R.string.compare_no_bonus))
+                Box(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                    HipoSimCard(modifier = Modifier.width(tableWidth).testTag(COMPARISON_TABLE_TAG)) {
+                        ComparisonRow(label = null, count = count) { index ->
+                            Text(
+                                text = comparison.scenarios[index].name,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        comparison.metrics.forEach { row ->
+                            ComparisonRow(label = stringResource(row.metric.labelRes()), count = count) { index ->
+                                MetricCell(row.cells[index])
+                            }
+                        }
+                        HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.xs))
+                        DetailRow(R.string.property_price_label, comparison.scenarios) { it.propertyPrice }
+                        DetailRow(R.string.scenario_down_payment_label, comparison.scenarios) { it.downPayment }
+                        ComparisonRow(label = stringResource(R.string.term_label), count = count) { index ->
+                            val years = comparison.scenarios[index].termYears
+                            DetailValue(years?.let { pluralStringResource(R.plurals.scenario_term_years, it, it) })
+                        }
+                        ComparisonRow(label = stringResource(R.string.grace_title), count = count) { index ->
+                            // "None" is a real answer, not a missing figure: say it instead of showing a dash.
+                            DetailValue(
+                                graceText(comparison.scenarios[index]) ?: stringResource(R.string.compare_no_grace),
+                            )
+                        }
+                        ComparisonRow(label = stringResource(R.string.scenario_bonus_label), count = count) { index ->
+                            DetailValue(
+                                comparison.scenarios[index].goodPayerBonus ?: stringResource(R.string.compare_no_bonus),
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -247,6 +277,8 @@ private fun MetricCell(cell: MetricCellUi) {
         } else if (cell.extra != null) {
             Text(
                 text = stringResource(R.string.compare_higher, cell.extra),
+                maxLines = 1,
+                softWrap = false,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

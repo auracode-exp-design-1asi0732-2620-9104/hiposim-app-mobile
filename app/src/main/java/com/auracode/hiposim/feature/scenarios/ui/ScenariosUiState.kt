@@ -54,7 +54,7 @@ fun SavedScenario.toUi(): ScenarioUi =
         id = id,
         name = name,
         savedAt = createdAt,
-        monthlyPayment = monthlyPayment?.let(PeruFormat::soles),
+        monthlyPayment = monthlyPayment?.let { PeruFormat.soles(it, fractionDigits = 2) },
         tcea = tcea?.let { PeruFormat.percent(it) },
         totalPaid = totalPaid?.let(PeruFormat::soles),
         propertyPrice = propertyPrice?.let(PeruFormat::soles),

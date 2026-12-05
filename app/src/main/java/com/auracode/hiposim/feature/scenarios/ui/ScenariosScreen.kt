@@ -169,8 +169,8 @@ private fun CompareBar(
             if (!canCompare) {
                 Text(
                     text = stringResource(R.string.compare_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
             PrimaryButton(

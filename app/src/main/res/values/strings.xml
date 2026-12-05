@@ -46,8 +46,8 @@
   <string name="monthly_payment_label">Estimated monthly payment</string>
   <string name="per_month">/ month</string>
   <string name="payment_excludes_insurance">Principal and interest, without insurance</string>
-  <string name="tcea_label">TCEA</string>
-  <string name="tcea_description">TCEA %1$s, annual effective total cost rate</string>
+  <string name="tcea_label">Reference TEA</string>
+  <string name="tcea_description">Reference TEA %1$s, annual effective rate, without insurance or fees</string>
   <string name="property_price_label">Home price</string>
   <string name="down_payment_label">Down payment (%1$s)</string>
   <string name="net_loan_label">Net loan</string>
@@ -55,6 +55,7 @@
   <string name="term_value">%1$d years (%2$d months)</string>
   <string name="npv_label">NPV (lender\'s side)</string>
   <string name="npv_detail">Discounted at %1$s per year</string>
+  <string name="advanced_indicators_title">Advanced indicators</string>
   <string name="npv_explanation">The NPV is calculated from the side of the institution that lends the money. A negative value is not a loss for you: it means the loan rate is lower than the discount rate used.</string>
   <string name="irr_label">IRR</string>
   <string name="irr_detail">Annual</string>
@@ -81,7 +82,7 @@
   <string name="schedule_full_title">Payment schedule</string>
   <string name="schedule_full_subtitle">%1$d monthly installments (French method). Each one shows how it splits between interest and principal.</string>
   <string name="schedule_row_grace">%1$s, grace period</string>
-  <string name="send_quote">Send quote to real estate agencies</string>
+  <string name="send_quote">Share my simulation with an agency</string>
   <string name="send_quote_hint">(Unlocks projects in your range)</string>
   <string name="download_pdf">Download PDF summary</string>
   <string name="pdf_generating">Preparing PDF…</string>
@@ -96,8 +97,8 @@
 
   <!-- Navigation -->
   <string name="nav_simulate">Simulate</string>
-  <string name="nav_realtors">Real estate</string>
-  <string name="nav_history">History</string>
+  <string name="nav_realtors">Agencies</string>
+  <string name="nav_history">Scenarios</string>
   <string name="nav_profile">Profile</string>
   <string name="nav_locked_description">%1$s, locked. Requires an account</string>
 
@@ -129,7 +130,7 @@
 
   <!-- Contextual registration -->
   <string name="register_back_to_results">Back to results</string>
-  <string name="register_quote_ready">Your quote is ready</string>
+  <string name="register_quote_ready">Your simulation is ready</string>
   <string name="register_quote_payment">Payment %1$s</string>
   <string name="register_quote_property">Target home:</string>
   <string name="register_headline">Connect with real estate agencies in your budget range</string>
@@ -239,6 +240,7 @@
   <string name="compare_title">Compare scenarios</string>
   <string name="compare_intro">The lowest figure of each row is highlighted. A lower payment or cost is better.</string>
   <string name="compare_lowest">Lowest</string>
+  <string name="compare_scroll_hint">Swipe horizontally to see all scenarios and amounts.</string>
   <string name="compare_higher">%1$s more</string>
   <string name="compare_no_value">–</string>
   <string name="compare_no_grace">No grace period</string>

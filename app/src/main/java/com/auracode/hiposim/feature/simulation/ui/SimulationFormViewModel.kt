@@ -181,7 +181,10 @@ class SimulationFormViewModel
             fun downPaymentPercent(form: SimulationForm): String? {
                 val price = form.propertyPrice.toBigDecimalOrNull()?.takeIf { it.signum() > 0 } ?: return null
                 val downPayment = form.downPayment.toBigDecimalOrNull() ?: return null
-                return PeruFormat.percent(downPayment.divide(price, MathContext.DECIMAL64), fractionDigits = 1)
+                return PeruFormat.percent(
+                    downPayment.divide(price, MathContext.DECIMAL64),
+                    fractionDigits = PeruFormat.DOWN_PAYMENT_PERCENT_DIGITS,
+                )
             }
         }
     }

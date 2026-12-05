@@ -57,12 +57,13 @@ class SimulationFormToResultsFlowTest {
         submit()
         waitForResults()
 
-        composeRule.onNodeWithText("S/ 300,000").assertIsDisplayed()
-        composeRule.onNodeWithText("S/ 60,000").assertIsDisplayed()
-        composeRule.onNodeWithText("S/ 240,000").assertIsDisplayed()
+        composeRule.onNodeWithText("S/ 300,000").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("S/ 60,000").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("S/ 240,000").performScrollTo().assertIsDisplayed()
         // TCEA and IRR show the same figure, so the TCEA badge is found by its description.
         composeRule
             .onNodeWithContentDescription(composeRule.activity.getString(R.string.tcea_description, "8.85%"))
+            .performScrollTo()
             .assertIsDisplayed()
 
         composeRule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
@@ -98,9 +99,12 @@ class SimulationFormToResultsFlowTest {
         submit()
         waitForResults()
 
-        composeRule.onNodeWithText("S/ 1,909").assertIsDisplayed()
+        composeRule.onNodeWithText("S/ 1,908.88").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.total_paid_label)).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.advanced_indicators_title)).performScrollTo().assertIsDisplayed()
         composeRule
             .onNodeWithContentDescription(composeRule.activity.getString(R.string.tcea_description, "8.85%"))
+            .performScrollTo()
             .assertIsDisplayed()
         composeRule.onNodeWithText(text(R.string.npv_label)).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("-S/ 15,999").performScrollTo().assertIsDisplayed()
@@ -116,7 +120,7 @@ class SimulationFormToResultsFlowTest {
         waitForResults()
 
         composeRule.onNodeWithText(text(R.string.bonus_not_eligible_title)).assertIsDisplayed()
-        composeRule.onNodeWithText("S/ 360,000").assertIsDisplayed()
+        composeRule.onNodeWithText("S/ 360,000").performScrollTo().assertIsDisplayed()
     }
 
     private companion object {

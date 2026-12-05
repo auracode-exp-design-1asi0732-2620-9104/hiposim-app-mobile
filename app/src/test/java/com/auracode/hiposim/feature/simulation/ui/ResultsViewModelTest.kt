@@ -90,15 +90,27 @@ class ResultsViewModelTest {
         val summary = requireNotNull(state.summary)
         assertEquals("S/ 280,000", summary.propertyPrice)
         assertEquals("S/ 42,000", summary.downPayment)
-        assertEquals("15%", summary.downPaymentPercent)
+        assertEquals("15.0%", summary.downPaymentPercent)
         assertEquals("S/ 18,200", summary.goodPayerBonus)
         assertEquals("S/ 219,800", summary.netLoan)
         assertEquals(20, summary.termYears)
         assertEquals(240, summary.termMonths)
-        assertEquals("S/ 1,864", summary.monthlyPayment)
+        assertEquals("S/ 1,863.99", summary.monthlyPayment)
         assertEquals("8.50%", summary.tcea)
         assertEquals(BonusStatus.Applied, summary.bonusStatus)
     }
+
+    @Test
+    fun downPaymentPercent_keepsTheDecimalOfTheFormInsteadOfRoundingToAWholeNumber() =
+        runTest {
+            val repository = fakeBackedSimulationRepository()
+            // 52,500 of 280,000 is 18.75%: the form shows 18.8%, so the results must not show 19% (audit H-09).
+            repository.simulate(contractExampleParams.copy(downPayment = BigDecimal("52500")))
+
+            val summary = requireNotNull(viewModelWith(repository).uiState.value.summary)
+
+            assertEquals("18.8%", summary.downPaymentPercent)
+        }
 
     @Test
     fun init_showsTheRealIndicatorsOfTheContractExample() {
@@ -134,7 +146,7 @@ class ResultsViewModelTest {
 
             assertEquals(BonusStatus.NotEligible, summary.bonusStatus)
             assertEquals("S/ 360,000", summary.netLoan)
-            assertEquals("S/ 3,053", summary.monthlyPayment)
+            assertEquals("S/ 3,052.94", summary.monthlyPayment)
             assertEquals("8.50%", summary.tcea)
             assertEquals("8.50%", summary.irr)
             assertEquals("-S/ 34,054", summary.npv)
@@ -158,7 +170,7 @@ class ResultsViewModelTest {
 
             repository.simulate(contractExampleParams)
             assertEquals(
-                "S/ 1,864",
+                "S/ 1,863.99",
                 results.uiState.value.summary
                     ?.monthlyPayment,
             )
