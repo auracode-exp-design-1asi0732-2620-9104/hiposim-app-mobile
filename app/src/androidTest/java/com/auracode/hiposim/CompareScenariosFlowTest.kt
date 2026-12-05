@@ -67,7 +67,7 @@ class CompareScenariosFlowTest {
             repeat(4) { index ->
                 val simulated =
                     simulationRepository.simulate(
-                        SimulationParams(BigDecimal("280000"), BigDecimal("42000"), 15 + index * 5, false),
+                        SimulationParams(BigDecimal("800000"), BigDecimal("120000"), 15 + index * 5, false),
                     )
                 assertTrue(simulated is SimulationResult.Success)
                 val saved = saveScenario("US07 scenario ${index + 1}") as SaveScenarioResult.Success
@@ -89,8 +89,8 @@ class CompareScenariosFlowTest {
         composeRule.onNodeWithTag(COMPARE_BUTTON_TAG).assertIsEnabled().performClick()
 
         composeRule.waitUntilAtLeastOneExists(hasTestTag(COMPARISON_TABLE_TAG), TIMEOUT_MILLIS)
-        composeRule.onNodeWithText("US07 scenario 1").assertIsDisplayed()
-        composeRule.onNodeWithText("US07 scenario 2").assertIsDisplayed()
+        composeRule.onNodeWithText("US07 scenario 1").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("US07 scenario 2").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithContentDescription(text(R.string.action_back)).performClick()
         composeRule.onNodeWithTag(COMPARE_BUTTON_TAG).assertIsEnabled()
         pick(1)
@@ -105,7 +105,9 @@ class CompareScenariosFlowTest {
         composeRule.onNodeWithTag(COMPARE_BUTTON_TAG).performClick()
 
         composeRule.waitUntilAtLeastOneExists(hasTestTag(COMPARISON_TABLE_TAG), TIMEOUT_MILLIS)
-        repeat(3) { index -> composeRule.onNodeWithText("US07 scenario ${index + 1}").assertIsDisplayed() }
+        repeat(3) { index ->
+            composeRule.onNodeWithText("US07 scenario ${index + 1}").performScrollTo().assertIsDisplayed()
+        }
     }
 
     private fun pick(index: Int) {

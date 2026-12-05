@@ -55,6 +55,7 @@
   <string name="term_value">%1$d years (%2$d months)</string>
   <string name="npv_label">NPV (lender\'s side)</string>
   <string name="npv_detail">Discounted at %1$s per year</string>
+  <string name="advanced_indicators_title">Advanced indicators</string>
   <string name="npv_explanation">The NPV is calculated from the side of the institution that lends the money. A negative value is not a loss for you: it means the loan rate is lower than the discount rate used.</string>
   <string name="irr_label">IRR</string>
   <string name="irr_detail">Annual</string>
@@ -239,6 +240,7 @@
   <string name="compare_title">Compare scenarios</string>
   <string name="compare_intro">The lowest figure of each row is highlighted. A lower payment or cost is better.</string>
   <string name="compare_lowest">Lowest</string>
+  <string name="compare_scroll_hint">Swipe horizontally to see all scenarios and amounts.</string>
   <string name="compare_higher">%1$s more</string>
   <string name="compare_no_value">–</string>
   <string name="compare_no_grace">No grace period</string>

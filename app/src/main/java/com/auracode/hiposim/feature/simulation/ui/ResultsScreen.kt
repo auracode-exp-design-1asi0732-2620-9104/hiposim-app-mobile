@@ -222,25 +222,29 @@ private fun ResultsContent(
         state.summary?.let { stringResource(R.string.scenario_default_name, it.propertyPrice, it.termYears) }.orEmpty()
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.results_title),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back),
-                            tint = MaterialTheme.colorScheme.primary,
+            Column {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.results_title),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.primary,
                         )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
-            )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.action_back),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+                )
+                // Reserve space in the layout instead of covering the legal links in the scrollable body.
+                SnackbarHost(snackbarHostState)
+            }
         },
         bottomBar = {
             ResultsBottomBar(
@@ -254,7 +258,6 @@ private fun ResultsContent(
                 onDestinationClick = onDestinationClick,
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
         val summary = state.summary
@@ -364,37 +367,34 @@ private fun BonusNotEligibleBanner() {
 @Composable
 private fun SummaryCard(summary: ResultsSummaryUi) {
     HipoSimCard(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Top,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.monthly_payment_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Text(
-                        text = summary.monthlyPayment,
-                        style = MetricDisplayStyle,
-                        color = HipoSimTheme.extraColors.amount,
-                    )
-                    Text(
-                        text = stringResource(R.string.per_month),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = Spacing.xs),
-                    )
-                }
-                Text(
-                    text = stringResource(R.string.payment_excludes_insurance),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            TceaBadge(summary.tcea, modifier = Modifier.padding(start = Spacing.sm))
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Text(
+                text = stringResource(R.string.monthly_payment_label),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = summary.monthlyPayment,
+                style = MetricDisplayStyle,
+                color = HipoSimTheme.extraColors.amount,
+            )
+            Text(
+                text = stringResource(R.string.payment_excludes_insurance),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = stringResource(R.string.total_paid_label),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = Spacing.sm),
+            )
+            Text(
+                text = summary.totalPaid,
+                style = MaterialTheme.typography.headlineSmall,
+                color = HipoSimTheme.extraColors.amount,
+                fontWeight = FontWeight.Bold,
+            )
         }
 
         HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.md))
@@ -423,45 +423,58 @@ private fun SummaryCard(summary: ResultsSummaryUi) {
                 },
             )
             GraceNote(summary)
-            TileRow(
-                first = {
-                    MetricTile(
-                        label = stringResource(R.string.npv_label),
-                        value = summary.npv,
-                        modifier = it,
-                        detail = stringResource(R.string.npv_detail, summary.npvDiscountRate),
-                    )
-                },
-                second = {
-                    MetricTile(
-                        label = stringResource(R.string.irr_label),
-                        value = summary.irr,
-                        modifier = it,
-                        detail = stringResource(R.string.irr_detail),
-                    )
-                },
-            )
             MetricTile(
                 label = stringResource(R.string.monthly_insurance_label),
                 value = summary.monthlyInsurance,
                 modifier = Modifier.fillMaxWidth(),
                 detail = stringResource(R.string.monthly_insurance_detail),
             )
-            TileRow(
-                first = { MetricTile(stringResource(R.string.total_interest_label), summary.totalInterest, it) },
-                second = { MetricTile(stringResource(R.string.total_paid_label), summary.totalPaid, it) },
+            MetricTile(
+                label = stringResource(R.string.total_interest_label),
+                value = summary.totalInterest,
+                modifier = Modifier.fillMaxWidth(),
             )
-            // PENDING TEAM DECISION (contract v0, open question 6): how to present the NPV to a buyer.
-            // The API calculates it from the lender's side, so it is negative for a normal loan. Until the
-            // team decides, the label says whose side it is and this note says it is not a loss.
-            Text(
-                text = stringResource(R.string.npv_explanation),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            TceaBadge(summary.tcea, modifier = Modifier.fillMaxWidth())
         }
 
         CompositionSection(summary.composition)
+        HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.md))
+        AdvancedIndicators(summary)
+    }
+}
+
+/** Keep technical metrics separate from the payment figures a buyer needs first. */
+@Composable
+private fun AdvancedIndicators(summary: ResultsSummaryUi) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Text(
+            text = stringResource(R.string.advanced_indicators_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        TileRow(
+            first = {
+                MetricTile(
+                    label = stringResource(R.string.npv_label),
+                    value = summary.npv,
+                    modifier = it,
+                    detail = stringResource(R.string.npv_detail, summary.npvDiscountRate),
+                )
+            },
+            second = {
+                MetricTile(
+                    label = stringResource(R.string.irr_label),
+                    value = summary.irr,
+                    modifier = it,
+                    detail = stringResource(R.string.irr_detail),
+                )
+            },
+        )
+        Text(
+            text = stringResource(R.string.npv_explanation),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
@@ -478,7 +491,7 @@ private fun TceaBadge(
     ) {
         Column(
             modifier = Modifier.padding(horizontal = Spacing.sm + Spacing.xs, vertical = Spacing.sm),
-            horizontalAlignment = Alignment.End,
+            horizontalAlignment = Alignment.Start,
         ) {
             Text(
                 text = stringResource(R.string.tcea_label),
